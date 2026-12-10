@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   FileText,
   MessageSquare,
@@ -77,10 +78,10 @@ export default function DashboardPage() {
             Dashboard
           </div>
 
-          <div className="flex items-center gap-3 p-3 text-slate-500">
+          <Link href="/documents" className="flex items-center gap-3 rounded-xl p-3 text-slate-400 hover:bg-slate-800 hover:text-white">
             <FileText size={20} />
             Documents
-          </div>
+        </Link>
 
           <div className="flex items-center gap-3 p-3 text-slate-500">
             <MessageSquare size={20} />
@@ -160,8 +161,13 @@ export default function DashboardPage() {
           </h3>
 
           <p className="mt-2 text-slate-400">
-            Document uploading will be available in the next phase.
+            Upload PDFs to build your personal knowledge base.
           </p>
+
+          <Link href="/documents" className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 font-semibold hover:bg-indigo-500"
+            >
+            Manage documents
+          </Link>
 
         </div>
 

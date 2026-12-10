@@ -5,6 +5,14 @@ import helmet from "helmet";
 
 import { connectDatabase, pool } from "./config/db";
 import authRoutes from "./routes/auth.routes";
+import multer from "multer";
+import documentRoutes from "./routes/document.routes";
+
+import type {
+  Request,
+  Response,
+  NextFunction,
+} from "express";
 
 dotenv.config();
 
@@ -56,6 +64,46 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/documents", documentRoutes);
+
+app.use(
+  (
+    error: Error,
+    _req: Request,
+    res: Response,
+    _next: NextFunction
+  ) => {
+    if (error instanceof multer.MulterError) {
+      res.status(
+        error.code === "LIMIT_FILE_SIZE" ? 413 : 400
+      ).json({
+        success: false,
+        message:
+          error.code === "LIMIT_FILE_SIZE"
+            ? "PDF must be smaller than 20 MB"
+            : error.message,
+      });
+
+      return;
+    }
+
+    if (error.message === "Only PDF files are allowed") {
+      res.status(400).json({
+        success: false,
+        message: error.message,
+      });
+
+      return;
+    }
+
+    console.error("Request error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to process request",
+    });
+  }
+);
 
 app.use((_req, res) => {
   res.status(404).json({

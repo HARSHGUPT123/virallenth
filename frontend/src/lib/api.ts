@@ -4,7 +4,11 @@ export async function apiRequest(
 ) {
   const headers = new Headers(options.headers);
 
-  if (options.body && !headers.has("Content-Type")) {
+  if (
+    options.body &&
+    !(options.body instanceof FormData) &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -14,10 +18,14 @@ export async function apiRequest(
     cache: "no-store",
   });
 
-  const data = await response.json();
+  const data = await response.json().catch(() => ({
+    message: "Server returned an unexpected response",
+  }));
 
   if (!response.ok) {
-    throw new Error(data.message || "Something went wrong");
+    throw new Error(
+      data.message || "Something went wrong"
+    );
   }
 
   return data;
