@@ -1,0 +1,21 @@
+{
+  "name": "virallenth",
+  "version": "1.0.0",
+  "description": "A secure AI-powered document chat application using RAG and verifiable citations.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HARSHGUPT123/virallenth.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HARSHGUPT123/virallenth/issues"
+  },
+  "homepage": "https://github.com/HARSHGUPT123/virallenth#readme"
+}
