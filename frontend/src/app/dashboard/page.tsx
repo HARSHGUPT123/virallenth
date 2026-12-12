@@ -83,10 +83,13 @@ export default function DashboardPage() {
             Documents
         </Link>
 
-          <div className="flex items-center gap-3 p-3 text-slate-500">
+          <Link
+            href="/assistant"
+            className="flex items-center gap-3 rounded-xl p-3 text-slate-400 hover:bg-slate-800 hover:text-white"
+          >
             <MessageSquare size={20} />
             AI Assistant
-          </div>
+          </Link>
 
         </nav>
 
@@ -118,6 +121,26 @@ export default function DashboardPage() {
             <p className="mt-2 text-slate-400">
               Manage your personal AI document workspace.
             </p>
+          </div>
+          <div className="mt-6 rounded-2xl border border-indigo-500/20 bg-indigo-600/10 p-6">
+
+            <h2 className="text-xl font-bold text-white">
+              Your AI Knowledge Assistant
+            </h2>
+
+            <p className="mt-2 text-sm text-slate-400">
+              Ask questions about your uploaded documents
+              and receive answers with source citations.
+            </p>
+
+            <Link
+              href="/assistant"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-500"
+            >
+              <MessageSquare size={18} />
+              Launch AI Assistant
+            </Link>
+
           </div>
 
           <div className="flex items-center gap-2 rounded-full border border-emerald-800 bg-emerald-950/40 px-4 py-2 text-sm text-emerald-400">
@@ -172,6 +195,8 @@ export default function DashboardPage() {
         </div>
 
       </main>
+      
     </div>
+    
   );
 }

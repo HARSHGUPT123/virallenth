@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import aiRoutes from "./routes/ai.routes";
 
 import { connectDatabase, pool } from "./config/db";
 import authRoutes from "./routes/auth.routes";
@@ -65,6 +66,7 @@ app.get("/api/health", async (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use(
   (
